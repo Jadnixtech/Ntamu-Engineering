@@ -1,0 +1,260 @@
+[
+  {
+    "id": "geotechnical-investigation",
+    "title": "Geotechnical investigation",
+    "short": "Geotechnical",
+    "summary": "Site investigations that tell engineers what the ground will carry, from township layouts and housing to bridges, roads and airports.",
+    "order": 1,
+    "icon": "geotech",
+    "includes": [
+      "Site and township investigations",
+      "NHBRC-registered housing developments",
+      "Building and bridge foundation design",
+      "Road and airport pavement design and rehabilitation",
+      "Building material testing",
+      "Penetrometer testing (DPL, DCP, DPSH, CPTu)",
+      "Geophysical surveys (resistivity, magnetic, electromagnetic, seismic, GPR, gravity)",
+      "Geotechnical drilling and SPT testing",
+      "Laboratory testing and auditing through a SANAS-accredited laboratory",
+      "Construction monitoring",
+      "Forensic investigation of damaged structures",
+      "Road subgrade failure investigation",
+      "Borrow pit investigation",
+      "Dolomite stability investigation and risk management plans",
+      "Deep and shallow foundation recommendations"
+    ],
+    "standards": [
+      "SANS 1936 (dolomite land)",
+      "NHBRC requirements for housing developments",
+      "South African legislation and international best practice"
+    ],
+    "process": [
+      {
+        "step": "Desktop study",
+        "text": "Geology maps, aerial imagery and existing records narrow down what to test and where."
+      },
+      {
+        "step": "Field investigation",
+        "text": "Test pits, in-situ sampling, DCP, DPSH and CPTu testing, and geotechnical drilling."
+      },
+      {
+        "step": "Laboratory testing",
+        "text": "Samples go to a SANAS-accredited laboratory for indicator, strength and chemical tests."
+      },
+      {
+        "step": "Report and design input",
+        "text": "Site classification, founding recommendations and the parameters your engineers need."
+      }
+    ],
+    "seoTitle": "Geotechnical investigations in Gauteng and Limpopo",
+    "body": "Every structure is only as sound as the ground beneath it. Our geotechnical team investigates soil and rock conditions before design starts, so foundations, pavements and services are sized for what is actually there rather than what was assumed.\n\nWe work on projects of every scale, from Phase 1 township assessments to infrastructure such as pipelines, bridges and mine sites.",
+    "tests": []
+  },
+  {
+    "id": "geophysical-survey",
+    "title": "Geophysical survey",
+    "short": "Geophysics",
+    "summary": "Non-invasive surveys that map what lies below the surface, helping clients cut costs, improve safety and target drilling.",
+    "order": 2,
+    "icon": "geophysics",
+    "includes": [
+      "Seismic refraction",
+      "Airborne surveys",
+      "Microgravity surveys",
+      "CSAMT (controlled-source audio-frequency magnetotellurics)",
+      "Line detection",
+      "Structural investigation"
+    ],
+    "standards": [
+      "Environmental impact assessment before any seismic work begins",
+      "South African legislation and international best practice"
+    ],
+    "process": [
+      {
+        "step": "Environmental assessment",
+        "text": "Our first priority is an environmental impact assessment before any seismic operation starts."
+      },
+      {
+        "step": "Survey design",
+        "text": "We choose the method and line layout that suit the target, depth and site."
+      },
+      {
+        "step": "Data acquisition",
+        "text": "Field crews collect the data with minimal disturbance to the site."
+      },
+      {
+        "step": "Interpretation",
+        "text": "Processed results show structures, voids and water-bearing zones in plain, usable terms."
+      }
+    ],
+    "seoTitle": "Geophysical surveys for mining, water and infrastructure",
+    "body": "Geophysics lets us see into the ground without digging it up. Our specialists help mining, public and private clients optimise operations, reduce costs and improve safety by locating structures, voids, services and groundwater before anyone drills or builds.",
+    "tests": []
+  },
+  {
+    "id": "borehole-drilling",
+    "title": "Borehole drilling",
+    "short": "Boreholes",
+    "summary": "Specialised borehole services from siting and drilling to equipping, tank stands, licensing and long-term monitoring.",
+    "order": 3,
+    "icon": "borehole",
+    "includes": [
+      "Borehole drilling",
+      "Borehole purging",
+      "Borehole equipping and elevated tank stands",
+      "Borehole refurbishment",
+      "Elevated tank installation",
+      "Borehole registration",
+      "Groundwater and surface water monitoring",
+      "Water use licence applications",
+      "Borehole yield testing"
+    ],
+    "standards": [
+      "Water use authorisation under the National Water Act",
+      "South African legislation and international best practice"
+    ],
+    "process": [
+      {
+        "step": "Siting",
+        "text": "Geophysics and hydrogeology identify where water is most likely to be found."
+      },
+      {
+        "step": "Drilling",
+        "text": "Our team drills, purges and tests the borehole for yield."
+      },
+      {
+        "step": "Equipping",
+        "text": "Pumps, elevated tank stands and tanks are installed to suit the demand."
+      },
+      {
+        "step": "Licensing and monitoring",
+        "text": "We handle registration, water use licence applications and ongoing monitoring."
+      }
+    ],
+    "seoTitle": "Borehole drilling, equipping and water use licences",
+    "body": "From first consultation to final installation, one team handles your borehole. We site, drill, equip and register boreholes for farms, communities, developments and mines, and stay on to monitor ground and surface water once the water is flowing.",
+    "tests": []
+  },
+  {
+    "id": "dolomitic-stability",
+    "title": "Dolomitic stability",
+    "short": "Dolomite",
+    "summary": "Dolomite stability investigations and risk management plans in line with SANS 1936, by a team that includes registered specialists.",
+    "order": 4,
+    "icon": "dolomite",
+    "includes": [
+      "Dolomite stability investigations",
+      "Sinkhole rehabilitation",
+      "Dolomite risk management plans",
+      "Percussion drilling",
+      "Geophysical surveys",
+      "Trenching and trial pits"
+    ],
+    "standards": [
+      "SANS 1936 (2012) Development of dolomite land",
+      "Investigation required where dolomite lies within 60 m of surface (100 m where de-watering applies)"
+    ],
+    "process": [
+      {
+        "step": "Desktop study",
+        "text": "Geological records confirm whether the site is underlain by dolomite and to what depth."
+      },
+      {
+        "step": "Geophysical survey",
+        "text": "Gravity and other methods locate zones that could hide cavities."
+      },
+      {
+        "step": "Percussion drilling",
+        "text": "Boreholes test the anomalies and measure the depth to dolomite bedrock."
+      },
+      {
+        "step": "Hazard zoning",
+        "text": "The site is classified by inherent hazard, which guides the land use that can be allowed."
+      }
+    ],
+    "seoTitle": "Dolomite stability investigations to SANS 1936",
+    "body": "Dolomite land can develop sinkholes and subsidence when water enters the ground. Development on land underlain by dolomite therefore needs a stability investigation that classifies the hazard and guides what may be built.\n\nOur team includes registered specialists and works to SANS 1936 (2012). We investigate, zone and plan, and we rehabilitate sinkholes when they occur.",
+    "tests": []
+  },
+  {
+    "id": "laboratory-testing",
+    "title": "Laboratory testing",
+    "short": "Lab testing",
+    "summary": "Soil and rock testing through a SANAS-accredited laboratory partner, from indicator tests to strength, compaction and corrosivity.",
+    "order": 5,
+    "icon": "lab",
+    "includes": [
+      "Testing through a SANAS-accredited laboratory partner",
+      "Sampling and chain of custody from site to lab",
+      "Test interpretation for design and construction"
+    ],
+    "standards": [
+      "SANAS-accredited laboratory",
+      "ASTM D1557 for maximum density and optimum moisture"
+    ],
+    "tests": [
+      {
+        "name": "Atterberg limits"
+      },
+      {
+        "name": "Grain size analysis"
+      },
+      {
+        "name": "Maximum density and optimum moisture",
+        "note": "ASTM D1557"
+      },
+      {
+        "name": "Moisture and density"
+      },
+      {
+        "name": "Direct shear"
+      },
+      {
+        "name": "Consolidation"
+      },
+      {
+        "name": "Point load index"
+      },
+      {
+        "name": "Unconfined compressive strength (UCS)"
+      },
+      {
+        "name": "pH and electrical conductivity"
+      },
+      {
+        "name": "Mod AASHTO and CBR"
+      },
+      {
+        "name": "Expansion index"
+      },
+      {
+        "name": "Corrosivity suite"
+      },
+      {
+        "name": "R-value"
+      },
+      {
+        "name": "Sand equivalent"
+      },
+      {
+        "name": "Hydrocollapse"
+      }
+    ],
+    "process": [
+      {
+        "step": "Sampling",
+        "text": "Samples are taken, labelled and logged on site."
+      },
+      {
+        "step": "Testing",
+        "text": "The accredited laboratory runs the tests your design needs."
+      },
+      {
+        "step": "Interpretation",
+        "text": "Our engineers turn results into design parameters and recommendations."
+      }
+    ],
+    "seoTitle": "Soil and material laboratory testing",
+    "body": "Field observations only go so far. We work in partnership with a SANAS-accredited laboratory to test soil and rock samples, then interpret the results for the engineers and contractors who rely on them."
+  }
+]

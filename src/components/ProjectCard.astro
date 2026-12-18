@@ -1,9 +1,9 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-interface Props { project: CollectionEntry<'projects'> }
+import type { Project } from '../lib/content';
+interface Props { project: Project }
 const { project } = Astro.props;
-const { title, location, province, date, client } = project.data;
-const when = date.toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' });
+const { title, location, province, date, client } = project;
+const when = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' });
 ---
 <article class="pcard" data-province={province}>
   <div class="pcard__meta"><span class="pcard__date">{when}</span><span class="pcard__prov">{province}</span></div>

@@ -1,0 +1,177 @@
+---
+// Ntamu content studio - reached by clicking the © in the footer 5 times.
+// Not linked anywhere, not indexed, never cached. All data is loaded after sign-in
+// through /api/studio/*, which checks the session on every request.
+import '../../styles/studio.css';
+import { PROVINCES } from '../../lib/content';
+export const prerender = false;
+---
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Content studio | Ntamu Engineers</title>
+  <link rel="icon" href="/logo/logo-mark.svg" type="image/svg+xml" />
+</head>
+<body>
+  <!-- Sign in -->
+  <main class="login" data-view="login" hidden>
+    <form class="login__card" data-login-form novalidate>
+      <img src="/logo/logo-color.svg" alt="Ntamu Engineers" width="190" height="61" />
+      <h1>Content studio</h1>
+      <p class="muted">Sign in to edit the website.</p>
+      <p class="alert alert--error" role="alert" hidden data-login-error></p>
+      <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+      <label data-code-field hidden>Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 digits" /></label>
+      <button class="btn" type="submit">Sign in</button>
+      <a class="muted small" href="/">Back to website</a>
+    </form>
+  </main>
+
+  <!-- Forced password change (first sign-in, or after a reset) -->
+  <main class="login" data-view="change" hidden>
+    <form class="login__card" data-pw-form="forced" novalidate>
+      <img src="/logo/logo-color.svg" alt="Ntamu Engineers" width="190" height="61" />
+      <h1>Set a new password</h1>
+      <p class="muted">For security, choose your own password before using the studio.</p>
+      <label>Current password<input name="current" type="password" autocomplete="current-password" required /></label>
+      <label>New password<input name="next" type="password" autocomplete="new-password" minlength="12" required /></label>
+      <label>Type the new password again<input name="confirm" type="password" autocomplete="new-password" minlength="12" required /></label>
+      <p class="small muted">At least 12 characters. A short phrase of four or more unrelated words is strong and easy to remember. Changing it signs out every other browser.</p>
+      <p class="alert alert--error" role="alert" hidden data-pw-error></p>
+      <button class="btn" type="submit">Save new password</button>
+    </form>
+  </main>
+
+  <!-- Studio -->
+  <div class="app" data-view="app" hidden>
+    <aside class="side">
+      <img class="side__logo" src="/logo/logo-white.svg" alt="Ntamu Engineers" width="150" height="50" />
+      <nav class="side__nav" aria-label="Studio">
+        <button type="button" data-tab="site" aria-current="page">Company details</button>
+        <button type="button" data-tab="projects">Projects</button>
+        <button type="button" data-tab="services">Services</button>
+        <button type="button" data-tab="enquiries">Enquiries <span class="badge" data-enq-count hidden></span></button>
+        <button type="button" data-tab="activity">Activity log</button>
+        <button type="button" data-tab="account">Password</button>
+      </nav>
+      <div class="side__foot">
+        <a href="/" target="_blank" rel="noopener">View website</a>
+        <p class="small" data-user></p>
+        <button type="button" class="btn btn--ghost btn--sm" data-logout>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <p class="alert alert--warn" hidden data-mail-warning>
+        Email sending is not set up yet. Enquiries are saved under <b>Enquiries</b> but not emailed. Add the SMTP settings in Netlify (see README).
+      </p>
+
+      <!-- Company details -->
+      <section data-panel="site">
+        <header class="panel-head">
+          <div><h1>Company details</h1><p class="muted">Contact details, WhatsApp and where website enquiries are sent.</p></div>
+          <button class="btn" type="button" data-save="site">Save and publish</button>
+        </header>
+        <div class="issues" hidden data-issues="site"></div>
+        <form class="cards" data-form="site" novalidate></form>
+      </section>
+
+      <!-- Projects -->
+      <section data-panel="projects" hidden>
+        <header class="panel-head">
+          <div><h1>Projects</h1><p class="muted">Shown on the Projects page. Tick “Home page” to feature up to three.</p></div>
+          <div class="row"><button class="btn btn--ghost" type="button" data-add-project>Add project</button><button class="btn" type="button" data-save="projects">Save and publish</button></div>
+        </header>
+        <div class="issues" hidden data-issues="projects"></div>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Date</th><th>Project</th><th>Location</th><th>Province</th><th>Home page</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody data-project-rows></tbody>
+        </table></div>
+      </section>
+
+      <!-- Services -->
+      <section data-panel="services" hidden>
+        <header class="panel-head">
+          <div><h1>Services</h1><p class="muted">Text on each service page. Lists take one item per line.</p></div>
+          <button class="btn" type="button" data-save="services">Save and publish</button>
+        </header>
+        <div class="issues" hidden data-issues="services"></div>
+        <div class="split">
+          <div class="pills" role="tablist" data-service-list></div>
+          <form class="cards" data-service-form novalidate></form>
+        </div>
+      </section>
+
+      <!-- Enquiries -->
+      <section data-panel="enquiries" hidden>
+        <header class="panel-head">
+          <div><h1>Enquiries</h1><p class="muted">Messages from the website quote form. Kept for 180 days, then deleted automatically.</p></div>
+          <button class="btn btn--ghost" type="button" data-refresh-enq>Refresh</button>
+        </header>
+        <div class="enq" data-enq-list></div>
+      </section>
+
+      <!-- Account -->
+      <section data-panel="account" hidden>
+        <header class="panel-head"><div><h1>Change password</h1><p class="muted">Change the password used to sign in to the studio.</p></div></header>
+        <form class="card pw-card" data-pw-form="account" novalidate>
+      <label>Current password<input name="current" type="password" autocomplete="current-password" required /></label>
+      <label>New password<input name="next" type="password" autocomplete="new-password" minlength="12" required /></label>
+      <label>Type the new password again<input name="confirm" type="password" autocomplete="new-password" minlength="12" required /></label>
+      <p class="small muted">At least 12 characters. A short phrase of four or more unrelated words is strong and easy to remember. Changing it signs out every other browser.</p>
+      <p class="alert alert--error" role="alert" hidden data-pw-error></p>
+          <div><button class="btn" type="submit">Change password</button></div>
+        </form>
+      </section>
+
+      <!-- Activity -->
+      <section data-panel="activity" hidden>
+        <header class="panel-head"><div><h1>Activity log</h1><p class="muted">Every sign-in and change, newest first.</p></div></header>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>When</th><th>Who</th><th>What</th><th>IP address</th></tr></thead>
+          <tbody data-activity-rows></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Project editor -->
+  <dialog class="dialog" data-project-dialog>
+    <form method="dialog" class="dialog__body" data-project-form novalidate>
+      <h2 data-project-title>Project</h2>
+      <label>What was done *<input name="title" required maxlength="160" placeholder="Phase 1 geotechnical assessment for a township" /></label>
+      <div class="grid2">
+        <label>Location *<input name="location" required maxlength="120" /></label>
+        <label>Province *<select name="province">{PROVINCES.map((p) => <option>{p}</option>)}</select></label>
+      </div>
+      <div class="grid2">
+        <label>Date *<input name="date" type="date" required /></label>
+        <label>Service<select name="service" data-service-options></select></label>
+      </div>
+      <label>Client<input name="client" maxlength="160" /></label>
+      <label class="check"><input name="featured" type="checkbox" /> Show on the home page</label>
+      <p class="alert alert--error" hidden data-project-error></p>
+      <div class="row row--end"><button class="btn btn--ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Done</button></div>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="dialog" data-confirm>
+    <form method="dialog" class="dialog__body">
+      <h2 data-confirm-title>Are you sure?</h2>
+      <p data-confirm-text></p>
+      <div class="row row--end"><button class="btn btn--ghost" value="cancel">Cancel</button><button class="btn btn--danger" value="ok">Delete</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+  <script>
+    import '../../scripts/studio.js';
+  </script>
+</body>
+</html>

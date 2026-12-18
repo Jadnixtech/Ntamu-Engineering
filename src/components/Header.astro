@@ -1,8 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const services = await Astro.locals.cms.services();
 const path = Astro.url.pathname;
 const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
 ---
@@ -20,7 +19,7 @@ const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
           <ul class="nav__sub" id="services-menu">
             <li><a href="/services/">All services</a></li>
             {services.map((s) => (
-              <li><a href={`/services/${s.id}/`} aria-current={is(`/services/${s.id}/`) ? 'page' : undefined}><Icon name={s.data.icon} /> {s.data.title}</a></li>
+              <li><a href={`/services/${s.id}/`} aria-current={is(`/services/${s.id}/`) ? 'page' : undefined}><Icon name={s.icon} /> {s.title}</a></li>
             ))}
           </ul>
         </li>

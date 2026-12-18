@@ -1,25 +1,17 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { paragraphs } from '../../lib/content';
 
-export async function getStaticPaths() {
-  const services = await getCollection('services');
-  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
-}
-interface Props { service: CollectionEntry<'services'> }
-const { service } = Astro.props;
-const { Content } = await render(service);
-const d = service.data;
-const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const all = await Astro.locals.cms.services();
+const service = all.find((s) => s.id === Astro.params.slug);
+if (!service) return Astro.rewrite('/404/');
+const d = service;
 const others = all.filter((s) => s.id !== service.id);
-const related = (await getCollection('projects'))
-  .filter((p) => p.data.service === d.projectTag)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const related = (await Astro.locals.cms.projects()).filter((p) => p.service === service.id).slice(0, 3);
 ---
 <BaseLayout title={d.seoTitle ?? d.title} description={d.summary}>
   <PageHero kicker={d.short} title={d.title} lead={d.summary} icon={d.icon} crumbs={[{ href: '/services/', label: 'Services' }]}>
@@ -29,7 +21,7 @@ const related = (await getCollection('projects'))
   <section class="section">
     <div class="wrap detail">
       <div class="detail__body reveal reveal--left">
-        <div class="prose"><Content /></div>
+        <div class="prose">{paragraphs(d.body).map((p) => <p>{p}</p>)}</div>
         {d.standards.length > 0 && (
           <aside class="standards">
             <h2>Standards and compliance</h2>
@@ -91,8 +83,8 @@ const related = (await getCollection('projects'))
       <div class="grid grid--4 stagger">
         {others.map((s) => (
           <a href={`/services/${s.id}/`} class="card other">
-            <span class="other__icon"><Icon name={s.data.icon} /></span>
-            <h3>{s.data.title}</h3>
+            <span class="other__icon"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
             <span class="link-arrow">Learn more <Icon name="arrow" /></span>
           </a>
         ))}

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import site from '../data/site.json';
+const site = await Astro.locals.cms.site();
 ---
 <BaseLayout title="Thank you" noindex>
   <PageHero kicker="Request received" title="Thank you. We have your request." lead={`We will be in touch during office hours. If it is urgent, call us on ${site.phone}.`}>

@@ -1,10 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const services = await Astro.locals.cms.services();
 ---
 <BaseLayout title="Services" description="Geotechnical investigations, geophysical surveys, borehole drilling, dolomite stability assessments and laboratory testing from Ntamu Engineers in Centurion.">
   <PageHero kicker="Our services" title="Specialists in what lies beneath." lead="Five connected services that cover a site from the first desktop study to the last monitoring visit." />
@@ -14,13 +13,13 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
       {services.map((s, i) => (
         <article class:list={['svc-block', 'reveal', i % 2 ? 'reveal--right' : 'reveal--left']}>
           <div class="svc-block__head">
-            <span class="svc-block__icon"><Icon name={s.data.icon} /></span>
-            <h2>{s.data.title}</h2>
-            <p class="lead">{s.data.summary}</p>
-            <a href={`/services/${s.id}/`} class="btn btn--dark">{s.data.short} in detail <Icon name="arrow" /></a>
+            <span class="svc-block__icon"><Icon name={s.icon} /></span>
+            <h2>{s.title}</h2>
+            <p class="lead">{s.summary}</p>
+            <a href={`/services/${s.id}/`} class="btn btn--dark">{s.short} in detail <Icon name="arrow" /></a>
           </div>
           <ul class="ticks">
-            {(s.data.tests.length ? s.data.tests.map((t) => t.name) : s.data.includes).slice(0, 8).map((item) => <li>{item}</li>)}
+            {(s.tests.length ? s.tests.map((t) => t.name) : s.includes).slice(0, 8).map((item) => <li>{item}</li>)}
           </ul>
         </article>
       ))}

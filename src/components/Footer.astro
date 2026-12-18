@@ -1,9 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
-import site from '../data/site.json';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const site = await Astro.locals.cms.site();
+const services = await Astro.locals.cms.services();
 const year = new Date().getFullYear();
 const social = Object.entries(site.social).filter(([, url]) => url);
 ---
@@ -17,7 +16,7 @@ const social = Object.entries(site.social).filter(([, url]) => url);
     </div>
     <nav aria-label="Services">
       <h2>Services</h2>
-      <ul>{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.title}</a></li>)}</ul>
+      <ul>{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.title}</a></li>)}</ul>
     </nav>
     <nav aria-label="Company">
       <h2>Company</h2>

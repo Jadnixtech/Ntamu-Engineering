@@ -180,9 +180,20 @@ document.querySelectorAll('[data-map]').forEach((box) => {
   });
 });
 
+/* ---------- Contact form: show why a submission was sent back ---------- */
+const formError = document.querySelector('[data-form-error]');
+if (formError) {
+  const code = new URLSearchParams(window.location.search).get('error');
+  const messages = {
+    invalid: 'Some details were missing or not valid. Please check the form and try again.',
+    limit: 'We received several requests from your connection. Please wait an hour, or call or WhatsApp us.',
+  };
+  if (code && messages[code]) { formError.textContent = messages[code]; formError.hidden = false; }
+}
+
 /* ---------- Hidden CMS entry: click the © in the footer 5 times within 2 seconds ----------
-   This only hides the door. The CMS itself is protected by GitHub sign-in with 2FA
-   and repository permissions - see README "Content editing". */
+   This only hides the door. The studio itself needs a password and an authenticator code,
+   with lockout after repeated failures - see README "Content studio". */
 const trigger = document.querySelector('[data-cms-trigger]');
 if (trigger) {
   let clicks = 0;

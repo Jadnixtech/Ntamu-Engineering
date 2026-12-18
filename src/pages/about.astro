@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import site from '../data/site.json';
+const site = await Astro.locals.cms.site();
 
 const values = [
   { t: 'Culture', d: 'We work as one team and keep clients informed at every stage, with open, transparent communication.' },

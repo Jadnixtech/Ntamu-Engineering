@@ -1,23 +1,22 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import site from '../data/site.json';
 
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const site = await Astro.locals.cms.site();
+const services = await Astro.locals.cms.services();
+const projects = await Astro.locals.cms.projects();
+const featured = projects.filter((p) => p.featured).slice(0, 3);
 const geotech = services.find((s) => s.id === 'geotechnical-investigation');
 const lab = services.find((s) => s.id === 'laboratory-testing');
 const bore = services.find((s) => s.id === 'borehole-drilling');
 
 const stats = [
-  { n: geotech?.data.includes.length ?? 0, label: 'geotechnical services under one roof' },
-  { n: lab?.data.tests.length ?? 0, label: 'laboratory tests through a SANAS-accredited partner' },
-  { n: bore?.data.includes.length ?? 0, label: 'borehole services, from siting to licensing' },
+  { n: geotech?.includes.length ?? 0, label: 'geotechnical services under one roof' },
+  { n: lab?.tests.length ?? 0, label: 'laboratory tests through a SANAS-accredited partner' },
+  { n: bore?.includes.length ?? 0, label: 'borehole services, from siting to licensing' },
   { n: 4, label: 'specialist disciplines, one project team' },
 ];
 
@@ -72,8 +71,8 @@ const sectors = [
           <li>
             <a href={`/services/${s.id}/`} class="svc">
               <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="svc__icon"><Icon name={s.data.icon} /></span>
-              <span class="svc__body"><h3>{s.data.title}</h3><p>{s.data.summary}</p></span>
+              <span class="svc__icon"><Icon name={s.icon} /></span>
+              <span class="svc__body"><h3>{s.title}</h3><p>{s.summary}</p></span>
               <span class="svc__go"><Icon name="arrow" /></span>
             </a>
           </li>

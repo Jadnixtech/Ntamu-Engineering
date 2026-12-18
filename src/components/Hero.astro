@@ -1,6 +1,6 @@
 ---
-import site from '../data/site.json';
 import Icon from './Icon.astro';
+const site = await Astro.locals.cms.site();
 ---
 <section class="hero" aria-labelledby="hero-title">
   <svg class="hero__art" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">

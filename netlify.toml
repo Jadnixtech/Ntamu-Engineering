@@ -1,5 +1,7 @@
 # Netlify builds the site from GitHub on every push to main,
 # and builds a Deploy Preview for every pull request.
+# Content lives in a site-wide Netlify Blobs store shared with Deploy Previews,
+# so a studio save on a preview also changes the live site. Edit on the live site.
 
 [build]
   command = "npm run build"
@@ -31,13 +33,14 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 # ---------------------------------------------------------------------------
-# Hidden CMS at /studio/ - its own, looser CSP, scoped to this path only.
-# Decap CMS is self-hosted (copied from node_modules at build), and talks to
-# the GitHub API for sign-in and saving.
+# Pages, the contact form and the content studio run in one Netlify Function
+# (built by @astrojs/netlify). That function sets the same security headers
+# itself in src/middleware.ts, plus no-store on /studio/ and /api/.
+# Content is kept in Netlify Blobs; no other service or connector is used.
+#
+# The studio needs no settings: its first-sign-in account is built in
+# (src/lib/admin-default.ts) and its signing key is generated automatically.
+# Environment variables for enquiry emails (mark as secret):
+#   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM (optional)
+# Optional: CMS_TOTP_SECRET for authenticator-app codes (npm run cms:setup)
 # ---------------------------------------------------------------------------
-[[headers]]
-  for = "/studio/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-store"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://api.netlify.com https://raw.githubusercontent.com; frame-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"

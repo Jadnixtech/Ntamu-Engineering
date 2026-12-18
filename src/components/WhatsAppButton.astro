@@ -1,0 +1,26 @@
+---
+// Floating WhatsApp button. The number and greeting come from the content studio
+// (Company details > WhatsApp). Leave the number empty to hide the button.
+import Icon from './Icon.astro';
+const site = await Astro.locals.cms.site();
+const href = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}${site.whatsappMessage ? `?text=${encodeURIComponent(site.whatsappMessage)}` : ''}`
+  : '';
+---
+{href && (
+  <a class="wa" href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat with Ntamu Engineers on WhatsApp">
+    <Icon name="whatsapp" />
+    <span class="wa__label">WhatsApp us</span>
+  </a>
+)}
+<style>
+  .wa { position: fixed; right: clamp(1rem, 2vw, 1.75rem); bottom: clamp(1rem, 2vw, 1.75rem); z-index: 45; display: inline-flex; align-items: center; gap: .6rem; min-height: 56px; padding: .5rem 1.15rem .5rem .6rem; border-radius: 999px; background: #0f7a40; color: #fff; font: 700 .95rem/1 var(--font-head); text-decoration: none; box-shadow: 0 10px 28px -8px rgb(0 0 0 / 45%); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .wa :global(.icon) { width: 42px; height: 42px; padding: 8px; border-radius: 50%; background: rgb(255 255 255 / 16%); }
+  .wa:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -10px rgb(0 0 0 / 50%); }
+  .wa:focus-visible { outline-color: var(--amber-500); }
+  @media (max-width: 560px) { .wa { padding: .45rem; } .wa__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .wa { animation: wa-in .6s var(--ease) 1.2s both; }
+    @keyframes wa-in { from { opacity: 0; transform: translateY(20px) scale(.9); } }
+  }
+</style>

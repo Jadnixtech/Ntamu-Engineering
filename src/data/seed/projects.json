@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Geotechnical study for a TCTA water pipeline",
+    "location": "Germiston",
+    "province": "Gauteng",
+    "date": "2022-05-01",
+    "client": "Grinaker-LTA",
+    "service": "geotechnical-investigation",
+    "featured": true,
+    "id": "germiston-tcta-pipeline"
+  },
+  {
+    "title": "Phase 1 geotechnical study for a housing development",
+    "location": "Mavandla, Malamulele",
+    "province": "Limpopo",
+    "date": "2022-05-01",
+    "client": "Mahlori Development Consultants",
+    "service": "geotechnical-investigation",
+    "featured": false,
+    "id": "mavandla-housing"
+  },
+  {
+    "title": "Phase 1 site investigation for demarcating 350 sites",
+    "location": "Dolidoli, Vhembe District",
+    "province": "Limpopo",
+    "date": "2022-01-01",
+    "client": "Global Geo Enviro (Pty) Ltd",
+    "service": "geotechnical-investigation",
+    "featured": false,
+    "id": "dolidoli-350-sites"
+  },
+  {
+    "title": "Phase 1 assessment for an integrated human settlement",
+    "location": "Mookgopong",
+    "province": "Limpopo",
+    "date": "2022-01-01",
+    "client": "Real Development Planning Company",
+    "service": "geotechnical-investigation",
+    "featured": false,
+    "id": "mookgopong-settlement"
+  },
+  {
+    "title": "Site investigation for a potable water tank at a mine",
+    "location": "Phalaborwa",
+    "province": "Limpopo",
+    "date": "2021-12-01",
+    "client": "Meban Group and Ilanga Construction",
+    "service": "geotechnical-investigation",
+    "featured": true,
+    "id": "phalaborwa-mine-water-tank"
+  },
+  {
+    "title": "Geotechnical desktop study for a housing development",
+    "location": "Njaka Njaka Village",
+    "province": "Limpopo",
+    "date": "2021-06-01",
+    "client": "Pfukani Kusile Consulting",
+    "service": "geotechnical-investigation",
+    "featured": false,
+    "id": "njaka-njaka-housing"
+  },
+  {
+    "title": "Phase 1 geotechnical assessment for a proposed township",
+    "location": "Malamulele",
+    "province": "Limpopo",
+    "date": "2021-04-01",
+    "client": "Landmark Consulting (Pty) Ltd",
+    "service": "geotechnical-investigation",
+    "featured": false,
+    "id": "malamulele-township"
+  },
+  {
+    "title": "Site investigation for sealing a derelict mine shaft",
+    "location": "West Rand, Johannesburg",
+    "province": "Gauteng",
+    "date": "2021-01-01",
+    "client": "Ntshizas Technical Services",
+    "service": "geotechnical-investigation",
+    "featured": true,
+    "id": "west-rand-mine-shaft"
+  }
+]

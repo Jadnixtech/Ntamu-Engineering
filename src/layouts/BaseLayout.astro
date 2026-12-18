@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
-import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 
 interface Props { title: string; description?: string; noindex?: boolean }
+const site = await Astro.locals.cms.site();
 const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | Geotechnical and environmental engineering, Centurion` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -44,7 +45,7 @@ const jsonLd = {
   <meta name="theme-color" content="#262222" />
   <link rel="icon" href="/logo/logo-mark.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="sitemap" href="/sitemap.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={fullTitle} />
@@ -70,6 +71,7 @@ const jsonLd = {
     <slot />
   </main>
   <Footer />
+  <WhatsAppButton />
   <script>
     import '../scripts/motion.js';
   </script>

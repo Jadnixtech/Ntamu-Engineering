@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const provinces = [...new Set(projects.map((p) => p.data.province))].sort();
-const years = [...new Set(projects.map((p) => p.data.date.getFullYear()))].sort((a, b) => b - a);
+const projects = await Astro.locals.cms.projects();
+const yearOf = (d: string) => Number(d.slice(0, 4));
+const provinces = [...new Set(projects.map((p) => p.province))].sort();
+const years = [...new Set(projects.map((p) => yearOf(p.date)))].sort((a, b) => b - a);
 ---
 <BaseLayout title="Projects" description="Geotechnical projects by Ntamu Engineers for townships, pipelines, mines and housing developments across Gauteng and Limpopo.">
   <PageHero kicker="Our work" title="Projects on record." lead="Investigations for townships, human settlements, pipelines and mine infrastructure across Gauteng and Limpopo." />
@@ -23,7 +23,7 @@ const years = [...new Set(projects.map((p) => p.data.date.getFullYear()))].sort(
         <div class="year">
           <h2 class="year__label reveal reveal--left">{year}</h2>
           <div class="grid grid--3 stagger">
-            {projects.filter((p) => p.data.date.getFullYear() === year).map((p) => <ProjectCard project={p} />)}
+            {projects.filter((p) => yearOf(p.date) === year).map((p) => <ProjectCard project={p} />)}
           </div>
         </div>
       ))}

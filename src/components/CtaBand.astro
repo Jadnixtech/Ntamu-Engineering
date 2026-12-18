@@ -1,6 +1,6 @@
 ---
-import site from '../data/site.json';
 import Icon from './Icon.astro';
+const site = await Astro.locals.cms.site();
 interface Props { title?: string; text?: string }
 const { title = 'Planning a project on uncertain ground?', text = 'Tell us about the site and what you plan to build. We will recommend the right investigation and send a quote.' } = Astro.props;
 ---
