@@ -1,0 +1,29 @@
+---
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string }
+const { title = 'Planning a project on uncertain ground?', text = 'Tell us about the site and what you plan to build. We will recommend the right investigation and send a quote.' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta__inner reveal reveal--scale">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta__actions">
+      <a href="/contact/#quote" class="btn btn--dark">Request a quote <Icon name="arrow" /></a>
+      <a href={`tel:${site.phoneIntl}`} class="cta__phone"><Icon name="phone" /> {site.phone}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { padding-block: clamp(3rem, 2rem + 4vw, 6rem); background: var(--white); }
+  .cta__inner { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 2rem 3rem; padding: clamp(2rem, 1.5rem + 3vw, 4rem); border-radius: calc(var(--radius) * 1.6); background: var(--amber-500); color: var(--earth-900); }
+  .cta__inner::after { content: ''; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: repeating-linear-gradient(-8deg, transparent 0 22px, rgb(28 25 25 / 6%) 22px 26px); pointer-events: none; }
+  .cta h2 { font-size: var(--step-3); max-width: 18ch; }
+  .cta p { margin-top: .9rem; max-width: 52ch; color: rgb(28 25 25 / 78%); }
+  .cta__actions { position: relative; z-index: 1; display: grid; gap: 1rem; justify-items: start; }
+  .cta__phone { display: inline-flex; align-items: center; gap: .55rem; font: 700 1.15rem/1 var(--font-head); text-decoration: none; }
+  .cta__phone :global(.icon) { font-size: 1.3rem; }
+  @media (max-width: 760px) { .cta__inner { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+
+const values = [
+  { t: 'Culture', d: 'We work as one team and keep clients informed at every stage, with open, transparent communication.' },
+  { t: 'Ethics', d: 'Integrity and fairness guide how we investigate, how we report and how we treat everyone we work with.' },
+  { t: 'People', d: 'We invest in developing our employees and in the communities where our projects take place.' },
+  { t: 'Quality', d: 'Accurate field data, accredited testing and findings that stand up to scrutiny.' },
+  { t: 'Safety and health', d: 'Health and safety come first on every site, for our team, our clients and the public.' },
+];
+const compliance = [
+  { icon: 'shield', t: site.bbbee, d: 'A South African-owned company with Level 1 B-BBEE status.' },
+  { icon: 'dolomite', t: 'SANS 1936 (2012)', d: 'Dolomite investigations carried out to the national standard, with registered specialists on the team.' },
+  { icon: 'lab', t: 'SANAS-accredited laboratory', d: 'Laboratory testing through an accredited partner laboratory.' },
+  { icon: 'private', t: 'NHBRC projects', d: 'Geotechnical investigations for NHBRC-registered housing developments.' },
+];
+---
+<BaseLayout title="About us" description="Ntamu Engineers is a South African-owned, Level 1 B-BBEE environmental and engineering consultancy in Centurion serving mining, public and private clients.">
+  <PageHero kicker="About Ntamu Engineers" title="Quality service you can trust." lead="A South African-owned environmental and engineering consultancy serving mining, public and private clients." />
+
+  <section class="section">
+    <div class="wrap about">
+      <div class="reveal reveal--left">
+        <p class="kicker">Our story</p>
+        <h2>Driven by quality. Led by integrity.</h2>
+      </div>
+      <div class="about__text reveal reveal--right">
+        <p class="lead">Ntamu Engineers provides professional environmental and engineering services for projects of every size, from a single borehole to a township of 350 sites.</p>
+        <p>Our expertise in geotechnics and geophysics helps clients optimise their operations, reduce costs and improve safety. Every service we deliver complies with South African legislation and follows international best practice, norms and standards.</p>
+        <p>We offer cradle-to-grave solutions: one team that consults, investigates, tests, reports and, where needed, installs and monitors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark vision">
+    <div class="wrap">
+      <p class="kicker">Our vision</p>
+      <p class="vision__quote reveal">To be a leading environmental and engineering consultancy in Africa, recognised regionally and internationally.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><p class="kicker">Our values</p><h2 class="reveal">What we stand on.</h2></div>
+      <div class="grid grid--3 stagger values">
+        {values.map((v, i) => (
+          <article class="card"><span class="values__n">{String(i + 1).padStart(2, '0')}</span><h3>{v.t}</h3><p>{v.d}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="accreditations">
+    <div class="wrap">
+      <div class="head"><p class="kicker">Accreditations and compliance</p><h2 class="reveal">Standards we work to.</h2></div>
+      <div class="grid grid--4 stagger">
+        {compliance.map((c) => (
+          <article class="card comp"><span class="comp__icon"><Icon name={c.icon} /></span><h3>{c.t}</h3><p>{c.d}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem 5rem; }
+  .about__text { display: grid; gap: 1.1rem; }
+  .about__text p:not(.lead) { color: var(--ink-soft); }
+  @media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); } }
+  .vision__quote { font: 700 clamp(1.8rem, 1.2rem + 2.6vw, 3.4rem)/1.15 var(--font-head); letter-spacing: -.02em; color: var(--sand-100); max-width: 24ch; text-wrap: balance; }
+  .section--dark .vision__quote { color: var(--sand-100); }
+  .values__n { display: block; font: 800 .9rem/1 var(--font-head); color: var(--amber-text); margin-bottom: 1rem; }
+  .comp__icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 14px; background: var(--earth-700); color: var(--amber-400); font-size: 1.8rem; margin-bottom: 1rem; }
+</style>

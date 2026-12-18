@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Services" description="Geotechnical investigations, geophysical surveys, borehole drilling, dolomite stability assessments and laboratory testing from Ntamu Engineers in Centurion.">
+  <PageHero kicker="Our services" title="Specialists in what lies beneath." lead="Five connected services that cover a site from the first desktop study to the last monitoring visit." />
+
+  <section class="section">
+    <div class="wrap svc-grid">
+      {services.map((s, i) => (
+        <article class:list={['svc-block', 'reveal', i % 2 ? 'reveal--right' : 'reveal--left']}>
+          <div class="svc-block__head">
+            <span class="svc-block__icon"><Icon name={s.data.icon} /></span>
+            <h2>{s.data.title}</h2>
+            <p class="lead">{s.data.summary}</p>
+            <a href={`/services/${s.id}/`} class="btn btn--dark">{s.data.short} in detail <Icon name="arrow" /></a>
+          </div>
+          <ul class="ticks">
+            {(s.data.tests.length ? s.data.tests.map((t) => t.name) : s.data.includes).slice(0, 8).map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .svc-grid { display: grid; gap: 1.5rem; }
+  .svc-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; padding: clamp(1.75rem, 1.2rem + 2.5vw, 3.5rem); border-radius: calc(var(--radius) * 1.4); background: var(--sand-100); border: 1px solid var(--stone-300); }
+  .svc-block:nth-child(even) { background: var(--white); }
+  .svc-block__head { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+  .svc-block__icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; background: var(--earth-700); color: var(--amber-400); font-size: 2.6rem; }
+  .svc-block h2 { font-size: var(--step-2); }
+  .svc-block .ticks { align-content: start; padding-top: .5rem; }
+  @media (max-width: 860px) { .svc-block { grid-template-columns: minmax(0, 1fr); } }
+</style>

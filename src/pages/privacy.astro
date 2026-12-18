@@ -1,0 +1,33 @@
+---
+// Draft POPIA privacy notice. Have it reviewed by the company's legal adviser or
+// Information Officer before launch, and fill in the Information Officer's details.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../data/site.json';
+const updated = '15 December 2026';
+---
+<BaseLayout title="Privacy notice" description="How Ntamu Engineers collects, uses and protects personal information under the Protection of Personal Information Act (POPIA).">
+  <PageHero kicker="Legal" title="Privacy notice" lead={`How ${site.name} handles personal information under the Protection of Personal Information Act, 2013 (POPIA). Last updated ${updated}.`} />
+  <section class="section">
+    <div class="wrap legal">
+      <h2>What we collect</h2>
+      <p>When you use our quote form, email or phone us, we collect the details you choose to give: your name, company, email address, phone number, site location and a description of your project.</p>
+      <h2>Why we use it</h2>
+      <p>We use these details only to respond to your enquiry, prepare a quote and, if you appoint us, deliver the work. We do not sell your information or use it for unrelated marketing.</p>
+      <h2>Where it is stored</h2>
+      <p>Form submissions are processed by our website host, Netlify, Inc., and delivered to our company mailbox. Netlify may store data outside South Africa under contractual safeguards. We keep enquiries only as long as we need them for the purposes above or as the law requires.</p>
+      <h2>Cookies and third parties</h2>
+      <p>This website sets no tracking or advertising cookies. The office map on the contact page only loads Google Maps, which sets its own cookies, when you click to load it.</p>
+      <h2>Your rights</h2>
+      <p>You may ask to see, correct or delete the personal information we hold about you, or object to how we use it. Contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phone}. You may also lodge a complaint with the Information Regulator (South Africa) at <a href="https://inforegulator.org.za" rel="noopener noreferrer" target="_blank">inforegulator.org.za</a>.</p>
+      <h2>Security</h2>
+      <p>The website is served over HTTPS only, has no database or public login, and form data is sent directly to our host over an encrypted connection.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal { max-width: 760px; }
+  .legal h2 { font-size: var(--step-1); margin: 2.25rem 0 .6rem; }
+  .legal h2:first-child { margin-top: 0; }
+  .legal p { color: var(--ink-soft); }
+</style>

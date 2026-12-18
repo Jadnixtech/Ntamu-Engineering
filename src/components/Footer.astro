@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../data/site.json';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+const social = Object.entries(site.social).filter(([, url]) => url);
+---
+<footer class="site-footer">
+  <div class="strata-edge" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo variant="white" height={68} />
+      <p>{site.tagline} Specialist geotechnical, geophysical, borehole and dolomite stability services from Centurion.</p>
+      <p class="site-footer__badge"><Icon name="shield" /> {site.bbbee}</p>
+    </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.title}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy notice</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Get in touch</h2>
+      <ul class="site-footer__contact">
+        <li><Icon name="phone" /> <a href={`tel:${site.phoneIntl}`}>{site.phone}</a></li>
+        <li><Icon name="mail" /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><Icon name="pin" /> <span>{site.address.street}, {site.address.suburb}, {site.address.city}, {site.address.postalCode}</span></li>
+        <li><Icon name="clock" /> <span>{site.hours}</span></li>
+      </ul>
+      {social.length > 0 && (
+        <ul class="site-footer__social">{social.map(([name, url]) => <li><a href={url} rel="noopener noreferrer" target="_blank">{name}</a></li>)}</ul>
+      )}
+    </div>
+  </div>
+  <div class="wrap site-footer__base">
+    <!-- The copyright mark is the hidden CMS entry: five quick clicks open /studio/ (see src/scripts/motion.js). -->
+    <p><span class="copy" data-cms-trigger>©</span> {year} {site.name}. All rights reserved.</p>
+    <p>South African-owned · {site.address.city}, {site.address.province}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; background: var(--earth-900); color: rgb(247 246 244 / 78%); padding-top: clamp(4rem, 3rem + 4vw, 6rem); font-size: .95rem; }
+  .strata-edge { position: absolute; inset: 0 0 auto; display: grid; }
+  .strata-edge i { height: 6px; background: var(--earth-700); }
+  .strata-edge i:nth-child(2) { background: var(--amber-500); height: 3px; }
+  .strata-edge i:nth-child(3) { background: var(--earth-800); height: 10px; }
+  .site-footer__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding-bottom: 3rem; }
+  @media (max-width: 960px) { .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .site-footer__grid { grid-template-columns: minmax(0, 1fr); } }
+  .site-footer__brand p { margin-top: 1rem; max-width: 36ch; }
+  .site-footer__badge { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .8rem; border-radius: 999px; border: 1px solid rgb(251 172 35 / 45%); color: var(--amber-400); font-weight: 600; font-size: .85rem; }
+  .site-footer__badge :global(.icon) { font-size: 1.15rem; }
+  h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sand-100); margin-bottom: 1.1rem; }
+  ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  a { text-decoration: none; transition: color .2s; }
+  a:hover { color: var(--amber-400); }
+  .site-footer__contact li { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: .65rem; align-items: start; }
+  .site-footer__contact :global(.icon) { font-size: 1.15rem; color: var(--amber-500); margin-top: .2rem; }
+  .site-footer__contact a { overflow-wrap: anywhere; }
+  .site-footer__social { display: flex; gap: 1rem; margin-top: 1.25rem; text-transform: capitalize; }
+  .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem; border-top: 1px solid rgb(255 255 255 / 10%); font-size: .85rem; color: rgb(247 246 244 / 60%); }
+  .copy { cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; padding: .25rem; margin: -.25rem; }
+</style>

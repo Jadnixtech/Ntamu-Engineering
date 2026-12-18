@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Page not found" noindex>
+  <PageHero kicker="404" title="We drilled here and found nothing." lead="The page you were looking for has moved or no longer exists.">
+    <div class="btn-row reveal" id="back"><a href="/" class="btn">Back to home <Icon name="arrow" /></a><a href="/contact/" class="btn btn--ghost">Contact us</a></div>
+  </PageHero>
+</BaseLayout>
+<style>#back { margin-top: 2rem; }</style>

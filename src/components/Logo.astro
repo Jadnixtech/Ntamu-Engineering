@@ -1,0 +1,31 @@
+---
+// Official Ntamu Engineers logo (from "NE - Logo Variations HiRes Vector.pdf" in /brand).
+// Variants live in public/logo/:
+//   logo-color.svg    full colour, for light backgrounds
+//   logo-white.svg    white, for dark backgrounds
+//   logo-charcoal.svg charcoal, for amber backgrounds
+//   logo-mark.svg     helmet-and-gear mark only (favicon, small spaces)
+// variant="swap" shows white on the dark hero and full colour once the header turns white.
+interface Props { variant?: 'color' | 'white' | 'charcoal' | 'swap'; height?: number }
+const { variant = 'color', height = 46 } = Astro.props;
+const ratio = { color: 595 / 192, white: 229 / 76, charcoal: 229 / 76 };
+const w = (v: keyof typeof ratio) => Math.round(height * ratio[v]);
+---
+{variant === 'swap' ? (
+  <span class="logo logo--swap">
+    <img class="logo__white" src="/logo/logo-white.svg" alt="Ntamu Engineers" width={w('white')} height={height} />
+    <img class="logo__color" src="/logo/logo-color.svg" alt="" aria-hidden="true" width={w('color')} height={height} />
+  </span>
+) : (
+  <img class="logo" src={`/logo/logo-${variant}.svg`} alt="Ntamu Engineers" width={w(variant)} height={height} />
+)}
+<style>
+  .logo { display: block; height: auto; max-width: 100%; }
+  .logo--swap { position: relative; display: inline-grid; }
+  .logo--swap img { grid-area: 1 / 1; display: block; transition: opacity .35s; }
+  .logo__color { opacity: 0; }
+  :global(.site-header.is-solid) .logo__white { opacity: 0; }
+  :global(.site-header.is-solid) .logo__color { opacity: 1; }
+  :global(.nav-open) .logo__white { opacity: 1 !important; }
+  :global(.nav-open) .logo__color { opacity: 0 !important; }
+</style>

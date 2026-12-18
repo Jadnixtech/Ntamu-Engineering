@@ -1,0 +1,136 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+interface Props { service: CollectionEntry<'services'> }
+const { service } = Astro.props;
+const { Content } = await render(service);
+const d = service.data;
+const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const others = all.filter((s) => s.id !== service.id);
+const related = (await getCollection('projects'))
+  .filter((p) => p.data.service === d.projectTag)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<BaseLayout title={d.seoTitle ?? d.title} description={d.summary}>
+  <PageHero kicker={d.short} title={d.title} lead={d.summary} icon={d.icon} crumbs={[{ href: '/services/', label: 'Services' }]}>
+    <div class="btn-row hero-cta reveal"><a href="/contact/#quote" class="btn">Request a quote <Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap detail">
+      <div class="detail__body reveal reveal--left">
+        <div class="prose"><Content /></div>
+        {d.standards.length > 0 && (
+          <aside class="standards">
+            <h2>Standards and compliance</h2>
+            <ul>{d.standards.map((s) => <li><Icon name="shield" /> {s}</li>)}</ul>
+          </aside>
+        )}
+      </div>
+      <div class="detail__list reveal reveal--right">
+        <h2>{d.tests.length ? 'Services' : 'What is included'}</h2>
+        <ul class="ticks">{d.includes.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {d.tests.length > 0 && (
+    <section class="section section--sand">
+      <div class="wrap">
+        <div class="head"><p class="kicker">Laboratory</p><h2 class="reveal">{d.tests.length} tests, one accredited laboratory.</h2></div>
+        <ul class="tests stagger">
+          {d.tests.map((t, i) => (
+            <li><span class="tests__n">{String(i + 1).padStart(2, '0')}</span><span>{t.name}{t.note && <small>{t.note}</small>}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {d.process.length > 0 && (
+    <section class="section section--dark">
+      <div class="wrap">
+        <div class="head"><p class="kicker">Our process</p><h2 class="reveal">How a {d.short.toLowerCase()} job runs.</h2></div>
+        <div class="flow" data-draw-scope>
+          <span class="flow__line" aria-hidden="true"><span class="flow__fill" data-draw="y"></span></span>
+          <ol>
+            {d.process.map((p, i) => (
+              <li class="reveal"><span class="flow__dot">{i + 1}</span><div><h3>{p.step}</h3><p>{p.text}</p></div></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="head head--split">
+          <div><p class="kicker">Recent work</p><h2 class="reveal">{d.title} projects.</h2></div>
+          <p><a href="/projects/" class="link-arrow">All projects <Icon name="arrow" /></a></p>
+        </div>
+        <div class="grid grid--3 stagger">{related.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head"><p class="kicker">Related services</p><h2 class="reveal">Often combined with.</h2></div>
+      <div class="grid grid--4 stagger">
+        {others.map((s) => (
+          <a href={`/services/${s.id}/`} class="card other">
+            <span class="other__icon"><Icon name={s.data.icon} /></span>
+            <h3>{s.data.title}</h3>
+            <span class="link-arrow">Learn more <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`Need ${d.title.toLowerCase()} on your site?`} />
+</BaseLayout>
+
+<style>
+  .hero-cta { margin-top: 2rem; }
+  .detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem 5rem; align-items: start; }
+  @media (max-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+  .prose :global(p) { font-size: var(--step-1); line-height: 1.6; color: var(--ink-soft); }
+  .prose :global(p + p) { margin-top: 1.1rem; }
+  .prose :global(p:first-child) { color: var(--ink); }
+  .standards { margin-top: 2.5rem; padding: 1.75rem; border-radius: var(--radius); background: var(--earth-800); color: var(--sand-100); }
+  .standards h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+  .standards ul { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  .standards li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .6rem; color: rgb(247 246 244 / 85%); }
+  .standards :global(.icon) { font-size: 1.3rem; color: var(--amber-400); margin-top: .15rem; }
+  .detail__list { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--radius); background: var(--sand-100); border: 1px solid var(--stone-300); }
+  .detail__list h2 { font-size: var(--step-1); margin-bottom: 1.25rem; }
+
+  .tests { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .75rem; }
+  .tests li { display: flex; gap: 1rem; align-items: baseline; padding: 1.1rem 1.25rem; background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--stone-300); font-weight: 600; }
+  .tests__n { font: 700 .8rem/1 var(--font-head); color: var(--amber-text); }
+  .tests small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .8rem; }
+
+  .flow { position: relative; max-width: 760px; }
+  .flow ol { list-style: none; padding: 0; display: grid; gap: 2.25rem; }
+  .flow li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 1.5rem; }
+  .flow__line { position: absolute; left: 24px; top: 25px; bottom: 25px; width: 2px; background: rgb(244 242 239 / 15%); }
+  .flow__fill { position: absolute; inset: 0; background: var(--amber-500); transform-origin: top; transform: scaleY(0); }
+  .flow__dot { position: relative; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--earth-900); border: 2px solid var(--amber-500); color: var(--amber-400); font: 800 1.05rem/1 var(--font-head); }
+  .flow h3 { color: var(--sand-100); margin: .6rem 0 .35rem; }
+
+  .other { display: grid; gap: .75rem; align-content: start; text-decoration: none; }
+  .other__icon { font-size: 2.2rem; color: var(--amber-600); }
+</style>

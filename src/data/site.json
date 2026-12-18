@@ -1,0 +1,26 @@
+{
+  "name": "Ntamu Engineers",
+  "tagline": "Driven by Quality. Led by Integrity.",
+  "description": "Ntamu Engineers is a Level 1 B-BBEE, South African-owned consultancy in Centurion offering geotechnical investigations, geophysical surveys, borehole drilling and dolomite stability assessments.",
+  "phone": "012 065 0213",
+  "phoneIntl": "+27120650213",
+  "email": "admin@ntamuengineers.co.za",
+  "whatsapp": "",
+  "address": {
+    "street": "11 Tapuit Rd",
+    "suburb": "Rooihuiskraal",
+    "city": "Centurion",
+    "postalCode": "0154",
+    "province": "Gauteng",
+    "country": "ZA"
+  },
+  "geo": { "lat": -25.89, "lng": 28.15 },
+  "hours": "Monday to Friday, 08:30 to 17:00",
+  "hoursSchema": "Mo-Fr 08:30-17:00",
+  "social": {
+    "linkedin": "",
+    "facebook": "",
+    "instagram": ""
+  },
+  "bbbee": "Level 1 B-BBEE"
+}

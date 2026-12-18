@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import site from '../data/site.json';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const geotech = services.find((s) => s.id === 'geotechnical-investigation');
+const lab = services.find((s) => s.id === 'laboratory-testing');
+const bore = services.find((s) => s.id === 'borehole-drilling');
+
+const stats = [
+  { n: geotech?.data.includes.length ?? 0, label: 'geotechnical services under one roof' },
+  { n: lab?.data.tests.length ?? 0, label: 'laboratory tests through a SANAS-accredited partner' },
+  { n: bore?.data.includes.length ?? 0, label: 'borehole services, from siting to licensing' },
+  { n: 4, label: 'specialist disciplines, one project team' },
+];
+
+const steps = [
+  { t: 'Consult', d: 'We listen to what you plan to build and agree the scope.' },
+  { t: 'Desktop study', d: 'Geology, records and imagery shape the field plan.' },
+  { t: 'Field investigation', d: 'Test pits, drilling, penetrometer and geophysical surveys.' },
+  { t: 'Laboratory testing', d: 'Samples tested through a SANAS-accredited laboratory.' },
+  { t: 'Report and design', d: 'Clear findings, classifications and design parameters.' },
+  { t: 'Install and monitor', d: 'Boreholes equipped, licences filed, water monitored.' },
+];
+
+const sectors = [
+  { icon: 'mine', t: 'Mining', d: 'Shaft sealing, mine infrastructure, water supply and geophysics that help operations run safer and leaner.' },
+  { icon: 'public', t: 'Public sector', d: 'Township establishment, human settlements, pipelines, roads and municipal water projects.' },
+  { icon: 'private', t: 'Private developers', d: 'Housing developments, NHBRC enrolment, foundations, boreholes and dolomite compliance.' },
+];
+---
+<BaseLayout title={site.name}>
+  <Hero />
+
+  <section class="section" id="intro">
+    <div class="wrap">
+      <div class="head head--split">
+        <div class="reveal reveal--left">
+          <p class="kicker">Who we are</p>
+          <h2>Cradle-to-grave engineering and environmental solutions.</h2>
+        </div>
+        <div class="reveal reveal--right">
+          <p class="lead">Ntamu Engineers is a South African-owned, {site.bbbee} consultancy serving mining, public and private clients. Every service follows South African legislation and international best practice, so your project starts on facts, not assumptions.</p>
+          <p class="intro__link"><a href="/about/" class="link-arrow">More about us <Icon name="arrow" /></a></p>
+        </div>
+      </div>
+      <ul class="stats stagger">
+        {stats.map((s) => (
+          <li><span class="stats__n" data-count={s.n}>{s.n}</span><span class="stats__l">{s.label}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sand services-sec">
+    <div class="wrap services-sec__grid">
+      <div class="services-sec__intro">
+        <p class="kicker">What we do</p>
+        <h2 class="reveal">Every discipline the ground demands. One team.</h2>
+        <p class="lead reveal">Most ground problems cross disciplines. A dolomite site needs geophysics and drilling; a housing project needs geotechnics, lab tests and water. We bring them together.</p>
+        <a href="/services/" class="btn btn--dark reveal">All services <Icon name="arrow" /></a>
+      </div>
+      <ol class="svc-list stagger">
+        {services.map((s, i) => (
+          <li>
+            <a href={`/services/${s.id}/`} class="svc">
+              <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="svc__icon"><Icon name={s.data.icon} /></span>
+              <span class="svc__body"><h3>{s.data.title}</h3><p>{s.data.summary}</p></span>
+              <span class="svc__go"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark process">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">How we work</p>
+        <h2 class="reveal">From first consultation to final installation.</h2>
+      </div>
+      <div class="steps-wrap" data-draw-scope>
+      <span class="steps__line" aria-hidden="true"><span class="steps__fill" data-draw="x"></span></span>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="reveal">
+            <span class="steps__dot">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Who we serve</p>
+        <h2 class="reveal">Built for the sectors that move South Africa.</h2>
+      </div>
+      <div class="grid grid--3 stagger">
+        {sectors.map((s) => (
+          <article class="card sector">
+            <span class="sector__icon"><Icon name={s.icon} /></span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head head--split">
+        <div>
+          <p class="kicker">Selected projects</p>
+          <h2 class="reveal">Ground we have already read.</h2>
+        </div>
+        <p class="lead reveal">Investigations across Gauteng and Limpopo for townships, pipelines, mines and housing developments.</p>
+      </div>
+      <div class="grid grid--3 stagger">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p class="more reveal"><a href="/projects/" class="link-arrow">See all projects <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="values" aria-label="Our values">
+    <div class="values__track" data-scroll-x="-0.25" aria-hidden="true">
+      <span>Driven by quality</span><span>Led by integrity</span><span>Safety and health</span><span>People first</span><span>Driven by quality</span><span>Led by integrity</span>
+    </div>
+    <div class="wrap values__grid stagger">
+      <div><h3>Culture</h3><p>Teamwork and transparency on every site.</p></div>
+      <div><h3>Ethics</h3><p>Integrity and fairness in how we work and report.</p></div>
+      <div><h3>People</h3><p>We develop our employees and the communities we work in.</p></div>
+      <div><h3>Quality</h3><p>Accurate data and defensible findings, every time.</p></div>
+      <div><h3>Safety and health</h3><p>Everyone goes home safe, every day.</p></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .intro__link { margin-top: 1.25rem; }
+  .stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--stone-300); }
+  .stats li { display: grid; gap: .5rem; padding: 2rem 1.5rem 0 0; }
+  .stats li + li { padding-left: 1.5rem; border-left: 1px solid var(--stone-300); }
+  .stats__n { font: 800 clamp(3rem, 2rem + 4vw, 5rem)/1 var(--font-head); color: var(--earth-600); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .stats__n::after { content: ''; display: block; width: 36px; height: 4px; margin-top: .75rem; background: var(--amber-500); border-radius: 2px; }
+  .stats__l { color: var(--ink-soft); max-width: 22ch; }
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; border-top: 0; }
+    .stats li, .stats li + li { border-left: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--stone-300); }
+  }
+
+  .services-sec__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 3rem 5rem; align-items: start; }
+  .services-sec__intro { position: sticky; top: calc(var(--header-h) + 2rem); display: grid; gap: 1.25rem; justify-items: start; }
+  @media (max-width: 960px) { .services-sec__grid { grid-template-columns: minmax(0, 1fr); } .services-sec__intro { position: static; } }
+  .svc-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .svc { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding: 1.5rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--stone-300); text-decoration: none; transition: transform .45s var(--ease), box-shadow .45s var(--ease), background-color .3s; }
+  .svc:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+  .svc__num { font: 700 .85rem/1 var(--font-head); color: var(--ink-soft); }
+  .svc__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--sand-200); color: var(--earth-600); font-size: 2.2rem; transition: background-color .3s, color .3s; }
+  .svc:hover .svc__icon { background: var(--amber-500); color: var(--earth-900); }
+  .svc h3 { margin-bottom: .3rem; }
+  .svc p { color: var(--ink-soft); font-size: .95rem; }
+  .svc__go { font-size: 1.4rem; color: var(--amber-600); transition: transform .35s var(--ease); }
+  .svc:hover .svc__go { transform: translateX(4px); }
+  @media (max-width: 560px) { .svc { grid-template-columns: auto minmax(0, 1fr); } .svc__num, .svc__go { display: none; } .svc__icon { width: 52px; height: 52px; font-size: 1.8rem; } }
+
+  .steps-wrap { position: relative; }
+  .steps { position: relative; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; }
+  .steps__line { position: absolute; left: 22px; right: 22px; top: 22px; height: 2px; background: rgb(244 242 239 / 15%); }
+  .steps__fill { position: absolute; inset: 0; background: var(--amber-500); transform-origin: left; transform: scaleX(0); }
+  .steps li { position: relative; display: grid; gap: .6rem; align-content: start; }
+  .steps__dot { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--earth-900); border: 2px solid var(--amber-500); color: var(--amber-400); font: 800 1rem/1 var(--font-head); margin-bottom: .6rem; }
+  .steps h3 { font-size: 1.05rem; color: var(--sand-100); }
+  .steps p { font-size: .92rem; }
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-left: 0; }
+    .steps__line { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; }
+    .steps__fill { transform-origin: top; }
+    .steps li { grid-template-columns: 46px minmax(0, 1fr); column-gap: 1.25rem; }
+    .steps__dot { grid-row: span 2; margin: 0; }
+  }
+
+  .sector__icon { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--earth-700); color: var(--amber-400); font-size: 1.9rem; margin-bottom: 1.25rem; }
+  .more { margin-top: 2rem; }
+
+  .values { overflow: hidden; background: var(--earth-900); color: var(--sand-100); padding-block: clamp(3.5rem, 3rem + 3vw, 6rem); }
+  .values__track { display: flex; gap: 3rem; white-space: nowrap; font: 800 clamp(2.6rem, 1.5rem + 5vw, 6rem)/1 var(--font-head); letter-spacing: -.03em; will-change: transform; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .values__track span { flex: none; color: transparent; -webkit-text-stroke: 1.5px rgb(244 242 239 / 35%); }
+  .values__track span:nth-child(even) { color: var(--amber-500); -webkit-text-stroke: 0; }
+  .values__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+  .values__grid > div { padding-top: 1.25rem; border-top: 2px solid var(--amber-500); }
+  .values__grid h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+  .values__grid p { color: rgb(247 246 244 / 70%); font-size: .92rem; }
+  @media (max-width: 960px) { .values__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .values__grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

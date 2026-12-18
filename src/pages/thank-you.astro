@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title="Thank you" noindex>
+  <PageHero kicker="Request received" title="Thank you. We have your request." lead={`We will be in touch during office hours. If it is urgent, call us on ${site.phone}.`}>
+    <div class="btn-row reveal" id="back"><a href="/" class="btn">Back to home <Icon name="arrow" /></a><a href="/services/" class="btn btn--ghost">Browse services</a></div>
+  </PageHero>
+</BaseLayout>
+<style>#back { margin-top: 2rem; }</style>

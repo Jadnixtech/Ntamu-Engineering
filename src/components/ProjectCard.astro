@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, location, province, date, client } = project.data;
+const when = date.toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' });
+---
+<article class="pcard" data-province={province}>
+  <div class="pcard__meta"><span class="pcard__date">{when}</span><span class="pcard__prov">{province}</span></div>
+  <h3>{title}</h3>
+  <p class="pcard__loc">{location}</p>
+  <p class="pcard__client"><span>Client</span> {client}</p>
+</article>
+<style>
+  .pcard { position: relative; display: grid; align-content: start; gap: .6rem; padding: 1.6rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--stone-300); transition: transform .45s var(--ease), box-shadow .45s var(--ease); overflow: hidden; }
+  .pcard::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--amber-500); transform: scaleY(.25); transform-origin: top; transition: transform .5s var(--ease); }
+  .pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .pcard:hover::before { transform: scaleY(1); }
+  .pcard__meta { display: flex; justify-content: space-between; gap: 1rem; font: 600 .8rem/1 var(--font-head); color: var(--ink-soft); }
+  .pcard__prov { color: var(--amber-text); }
+  .pcard h3 { font-size: 1.12rem; }
+  .pcard__loc { font-weight: 600; color: var(--earth-600); }
+  .pcard__client { font-size: .9rem; color: var(--ink-soft); border-top: 1px dashed var(--stone-300); padding-top: .75rem; margin-top: .25rem; }
+  .pcard__client span { display: block; font-size: .75rem; font-weight: 600; color: var(--ink-soft); opacity: .8; }
+</style>

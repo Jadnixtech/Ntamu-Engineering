@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+interface Props { kicker: string; title: string; lead?: string; icon?: string; crumbs?: { href: string; label: string }[] }
+const { kicker, title, lead, icon, crumbs = [] } = Astro.props;
+---
+<section class="page-hero">
+  <svg class="page-hero__art" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1440" height="420" fill="#1c1919" />
+    <g data-parallax="-0.05"><path d="M0 250 C 300 230 520 280 820 258 S 1200 236 1440 252 V420 H0Z" fill="#262222" /></g>
+    <g data-parallax="-0.09"><path d="M0 300 C 280 282 560 324 880 300 S 1260 286 1440 296 V420 H0Z" fill="#3d3636" /><path d="M0 300 C 280 282 560 324 880 300 S 1260 286 1440 296" stroke="#fbac23" stroke-width="2.5" fill="none" opacity=".8" /></g>
+    <g data-parallax="-0.13"><path d="M0 356 C 320 340 600 378 920 356 S 1280 344 1440 352 V420 H0Z" fill="#4a4242" /></g>
+  </svg>
+  <div class="wrap page-hero__inner">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="crumbs reveal">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+    )}
+    <p class="kicker">{icon && <Icon name={icon} class="page-hero__icon" />}{kicker}</p>
+    <h1 data-rise>{title}</h1>
+    {lead && <p class="lead reveal">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { position: relative; isolation: isolate; overflow: hidden; color: var(--sand-100); background: var(--earth-900); }
+  .page-hero__art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  .page-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(28 25 25 / 92%) 0%, rgb(28 25 25 / 80%) 40%, rgb(28 25 25 / 0%) 75%); }
+  @media (max-width: 760px) { .page-hero::before { background: linear-gradient(180deg, rgb(28 25 25 / 90%) 0%, rgb(28 25 25 / 75%) 70%, rgb(28 25 25 / 0%) 100%); } }
+  .page-hero__inner { padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(6rem, 10vw, 9rem); }
+  .page-hero h1 { max-width: 18ch; }
+  .page-hero .lead { margin-top: 1.25rem; color: rgb(247 246 244 / 80%); }
+  .page-hero .kicker :global(.page-hero__icon) { font-size: 1.6rem; }
+  .page-hero .kicker:has(:global(.page-hero__icon))::before { display: none; }
+  .crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; color: rgb(247 246 244 / 60%); margin-bottom: 1.5rem; }
+  .crumbs li + li::before { content: '/'; margin-right: .4rem; opacity: .5; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--amber-400); }
+</style>

@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const provinces = [...new Set(projects.map((p) => p.data.province))].sort();
+const years = [...new Set(projects.map((p) => p.data.date.getFullYear()))].sort((a, b) => b - a);
+---
+<BaseLayout title="Projects" description="Geotechnical projects by Ntamu Engineers for townships, pipelines, mines and housing developments across Gauteng and Limpopo.">
+  <PageHero kicker="Our work" title="Projects on record." lead="Investigations for townships, human settlements, pipelines and mine infrastructure across Gauteng and Limpopo." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filters reveal" role="group" aria-label="Filter projects by province">
+        <button type="button" data-filter="all" aria-pressed="true">All provinces</button>
+        {provinces.map((p) => <button type="button" data-filter={p} aria-pressed="false">{p}</button>)}
+        <span class="filters__count" aria-live="polite" data-filter-count>{projects.length} projects</span>
+      </div>
+
+      {years.map((year) => (
+        <div class="year">
+          <h2 class="year__label reveal reveal--left">{year}</h2>
+          <div class="grid grid--3 stagger">
+            {projects.filter((p) => p.data.date.getFullYear() === year).map((p) => <ProjectCard project={p} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Want your project on this list?" />
+</BaseLayout>
+<style>
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 3rem; }
+  .filters button { min-height: 44px; padding: .6rem 1.15rem; border-radius: 999px; border: 1px solid var(--stone-300); background: var(--white); font: 600 .92rem/1 var(--font-head); color: var(--ink); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+  .filters button:hover { border-color: var(--earth-600); }
+  .filters button[aria-pressed='true'] { background: var(--earth-700); border-color: var(--earth-700); color: var(--sand-100); }
+  .filters__count { margin-left: auto; color: var(--ink-soft); font-size: .9rem; }
+  .year { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 1.5rem 2rem; padding-block: 2rem; border-top: 1px solid var(--stone-300); }
+  .year__label { font-size: var(--step-3); color: var(--stone-300); -webkit-text-stroke: 1px var(--earth-600); color: transparent; }
+  @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); } }
+  :global([data-province][hidden]) { display: none; }
+</style>

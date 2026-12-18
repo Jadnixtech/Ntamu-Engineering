@@ -1,0 +1,20 @@
+# Old WordPress URLs -> new pages (301 = permanent, keeps search rankings)
+/home                         /                                       301
+/home/                        /                                       301
+/home1/*                      /                                       301
+/who-we-are/*                 /about/                                 301
+/geotechnical-investigation/* /services/geotechnical-investigation/  301
+/geophysical-survey/*         /services/geophysical-survey/          301
+/borehole-drilling/*          /services/borehole-drilling/           301
+/dolomitic-stability/*        /services/dolomitic-stability/         301
+/contact-us/*                 /contact/                               301
+/author/*                     /                                       301
+/feed/*                       /                                       301
+
+# WordPress attack paths: nothing lives here any more
+/wp-admin/*                   /                                       301
+/wp-login.php                 /                                       301
+/xmlrpc.php                   /                                       301
+/wp-json/*                    /                                       301
+/wp-content/*                 /                                       301
+/wp-includes/*                /                                       301

@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const address = `${site.address.street}, ${site.address.suburb}, ${site.address.city}, ${site.address.postalCode}`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(`Ntamu Engineers, ${address}`)}&output=embed`;
+---
+<BaseLayout title="Contact us" description={`Contact Ntamu Engineers in Centurion: call ${site.phone}, email ${site.email} or request a quote online.`}>
+  <PageHero kicker="Contact" title="Let's talk about your site." lead="Send us a few details and we will come back to you with next steps or a quote." />
+
+  <section class="section">
+    <div class="wrap contact">
+      <aside class="contact__info reveal reveal--left">
+        <h2>Visit or call</h2>
+        <ul class="info">
+          <li><span class="info__icon"><Icon name="phone" /></span><span><small>Phone</small><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></span></li>
+          <li><span class="info__icon"><Icon name="mail" /></span><span><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></span></li>
+          <li><span class="info__icon"><Icon name="pin" /></span><span><small>Office</small>{address}</span></li>
+          <li><span class="info__icon"><Icon name="clock" /></span><span><small>Office hours</small>{site.hours}</span></li>
+          {site.whatsapp && <li><span class="info__icon"><Icon name="phone" /></span><span><small>WhatsApp</small><a href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer" target="_blank">Chat on WhatsApp</a></span></li>}
+        </ul>
+        <div class="map" data-map={mapSrc}>
+          <button type="button" class="btn btn--dark"><Icon name="pin" /> Load map</button>
+          <p>Loads Google Maps, which sets its own cookies.</p>
+        </div>
+      </aside>
+
+      <div class="contact__form reveal reveal--right" id="quote">
+        <h2>Request a quote</h2>
+        <p class="form-note">Fields marked * are required.</p>
+        <form name="quote" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" class="form">
+          <input type="hidden" name="form-name" value="quote" />
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="form__row">
+            <label>Full name *<input name="name" autocomplete="name" required maxlength="120" /></label>
+            <label>Company<input name="company" autocomplete="organization" maxlength="120" /></label>
+          </div>
+          <div class="form__row">
+            <label>Email *<input name="email" type="email" autocomplete="email" required maxlength="160" /></label>
+            <label>Phone *<input name="phone" type="tel" autocomplete="tel" required maxlength="30" pattern="[0-9 +()\-]{9,30}" /></label>
+          </div>
+          <div class="form__row">
+            <label>Service
+              <select name="service">
+                <option value="">Not sure yet</option>
+                {services.map((s) => <option>{s.data.title}</option>)}
+              </select>
+            </label>
+            <label>Site location<input name="location" placeholder="Town or farm, province" maxlength="160" /></label>
+          </div>
+          <label>Tell us about the project *<textarea name="message" rows="5" required maxlength="3000" placeholder="What are you planning to build, how big is the site, and when do you need results?"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that Ntamu Engineers may use these details to respond to my enquiry, as set out in the <a href="/privacy/">privacy notice</a>. *</span></label>
+          <button type="submit" class="btn">Send request <Icon name="arrow" /></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 3rem 4rem; align-items: start; }
+  @media (max-width: 960px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+  h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
+  .info { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+  .info li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .info__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sand-200); color: var(--earth-600); font-size: 1.35rem; }
+  .info small { display: block; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+  .info a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .info a:hover { color: var(--amber-text); }
+  .map { margin-top: 2rem; display: grid; place-items: center; align-content: center; gap: .75rem; min-height: 280px; padding: 1.5rem; border-radius: var(--radius); text-align: center; background: var(--earth-800) repeating-linear-gradient(-8deg, transparent 0 22px, rgb(244 242 239 / 4%) 22px 26px); color: rgb(247 246 244 / 70%); font-size: .85rem; overflow: hidden; }
+  .map :global(iframe) { width: 100%; height: 320px; border: 0; border-radius: var(--radius); }
+  .map:has(:global(iframe)) { padding: 0; background: none; }
+  .btn--dark :global(.icon) { width: 18px; height: 18px; }
+
+  .contact__form { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: calc(var(--radius) * 1.4); background: var(--sand-100); border: 1px solid var(--stone-300); }
+  .contact__form h2 { margin-bottom: .4rem; }
+  .form-note { color: var(--ink-soft); font-size: .9rem; margin-bottom: 1.5rem; }
+  .form { display: grid; gap: 1.1rem; }
+  .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  @media (max-width: 600px) { .form__row { grid-template-columns: minmax(0, 1fr); } }
+  .form label { display: grid; gap: .4rem; font-weight: 600; font-size: .92rem; }
+  .form input, .form select, .form textarea { width: 100%; min-height: 48px; padding: .75rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--stone-300); background: var(--white); font: 400 16px/1.4 var(--font-body); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .form textarea { resize: vertical; }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--amber-600); box-shadow: 0 0 0 3px rgb(251 172 35 / 30%); }
+  .form input:user-invalid, .form textarea:user-invalid { border-color: #b3261e; }
+  .consent { grid-template-columns: auto minmax(0, 1fr) !important; align-items: start; font-weight: 400 !important; color: var(--ink-soft); }
+  .consent input { width: 20px; min-height: 20px; height: 20px; margin-top: .15rem; accent-color: var(--earth-600); }
+  .form .btn { justify-self: start; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

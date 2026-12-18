@@ -1,0 +1,121 @@
+# Decap CMS configuration
+# Every save is a Git commit to the GitHub repository; Netlify then rebuilds the site.
+backend:
+  name: github
+  repo: OWNER/ntamu-website   # <-- replace OWNER with the GitHub account or organisation
+  branch: main
+  base_url: https://api.netlify.com   # Netlify acts as the GitHub OAuth provider
+  auth_endpoint: auth
+
+# Edits open a pull request with a Netlify Deploy Preview; publish merges it to main.
+publish_mode: editorial_workflow
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+logo_url: /logo/logo-color.svg
+site_url: https://ntamuengineers.co.za
+display_url: https://ntamuengineers.co.za
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title, province]
+    summary: "{{title}} - {{location}} ({{date | date('MMM YYYY')}})"
+    fields:
+      - { label: Title, name: title, widget: string, hint: "What the work was, e.g. Phase 1 geotechnical assessment for a township" }
+      - { label: Location, name: location, widget: string }
+      - label: Province
+        name: province
+        widget: select
+        options: [Gauteng, Limpopo, Mpumalanga, North West, Free State, KwaZulu-Natal, Eastern Cape, Western Cape, Northern Cape]
+      - { label: Date, name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { label: Client, name: client, widget: string }
+      - label: Service
+        name: service
+        widget: select
+        options:
+          - { label: Geotechnical investigation, value: geotechnical-investigation }
+          - { label: Geophysical survey, value: geophysical-survey }
+          - { label: Borehole drilling, value: borehole-drilling }
+          - { label: Dolomitic stability, value: dolomitic-stability }
+          - { label: Laboratory testing, value: laboratory-testing }
+      - { label: Show on home page, name: featured, widget: boolean, default: false }
+      - { label: Notes, name: body, widget: markdown, required: false }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: false
+    delete: false
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short name, name: short, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Order, name: order, widget: number, value_type: int }
+      - { label: Icon, name: icon, widget: select, options: [geotech, geophysics, borehole, dolomite, lab] }
+      - { label: What is included, name: includes, widget: list, field: { label: Item, name: item, widget: string } }
+      - { label: Standards, name: standards, widget: list, required: false, field: { label: Standard, name: standard, widget: string } }
+      - label: Laboratory tests
+        name: tests
+        widget: list
+        required: false
+        fields:
+          - { label: Test, name: name, widget: string }
+          - { label: Note, name: note, widget: string, required: false }
+      - label: Process steps
+        name: process
+        widget: list
+        required: false
+        fields:
+          - { label: Step, name: step, widget: string }
+          - { label: Description, name: text, widget: text }
+      - { label: Project tag, name: projectTag, widget: hidden }
+      - { label: SEO title, name: seoTitle, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: settings
+    label: Company details
+    files:
+      - name: site
+        label: Contact details and hours
+        file: src/data/site.json
+        fields:
+          - { label: Company name, name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Description (search engines), name: description, widget: text }
+          - { label: Phone (as shown), name: phone, widget: string }
+          - { label: Phone (international, digits only with +27), name: phoneIntl, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: WhatsApp number (e.g. 27821234567, leave empty to hide), name: whatsapp, widget: string, required: false }
+          - label: Address
+            name: address
+            widget: object
+            fields:
+              - { label: Street, name: street, widget: string }
+              - { label: Suburb, name: suburb, widget: string }
+              - { label: City, name: city, widget: string }
+              - { label: Postal code, name: postalCode, widget: string }
+              - { label: Province, name: province, widget: string }
+              - { label: Country code, name: country, widget: string }
+          - label: Map position
+            name: geo
+            widget: object
+            fields:
+              - { label: Latitude, name: lat, widget: number, value_type: float }
+              - { label: Longitude, name: lng, widget: number, value_type: float }
+          - { label: Office hours (as shown), name: hours, widget: string }
+          - { label: Office hours (search engines, e.g. Mo-Fr 08:30-17:00), name: hoursSchema, widget: string }
+          - label: Social links (leave empty to hide)
+            name: social
+            widget: object
+            fields:
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
+              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+          - { label: B-BBEE level, name: bbbee, widget: string }

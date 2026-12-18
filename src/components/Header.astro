@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const path = Astro.url.pathname;
+const is = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+---
+<header class="site-header" data-header>
+  <div class="wrap site-header__bar">
+    <a href="/" class="site-header__logo" aria-label="Ntamu Engineers home"><Logo variant="swap" height={60} /></a>
+
+    <nav class="nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="nav__list">
+        <li><a href="/about/" aria-current={is('/about/') ? 'page' : undefined}>About</a></li>
+        <li class="nav__has-sub">
+          <button type="button" class="nav__sub-btn" aria-expanded="false" aria-controls="services-menu" data-sub-btn>
+            Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+          </button>
+          <ul class="nav__sub" id="services-menu">
+            <li><a href="/services/">All services</a></li>
+            {services.map((s) => (
+              <li><a href={`/services/${s.id}/`} aria-current={is(`/services/${s.id}/`) ? 'page' : undefined}><Icon name={s.data.icon} /> {s.data.title}</a></li>
+            ))}
+          </ul>
+        </li>
+        <li><a href="/projects/" aria-current={is('/projects/') ? 'page' : undefined}>Projects</a></li>
+        <li><a href="/contact/" aria-current={is('/contact/') ? 'page' : undefined}>Contact</a></li>
+      </ul>
+      <a href="/contact/#quote" class="btn nav__cta">Request a quote <Icon name="arrow" /></a>
+    </nav>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">Menu</span><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); color: var(--sand-100); transition: background-color .4s, color .4s, box-shadow .4s, transform .45s var(--ease); }
+  .site-header__bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .site-header__logo { position: relative; z-index: 2; text-decoration: none; display: inline-flex; }
+  .site-header__logo :global(img) { height: 60px; width: auto; }
+  @media (max-width: 560px) { .site-header__logo :global(img) { height: 50px; } }
+  :global(.site-header.is-solid) { background: rgb(255 255 255 / 92%); color: var(--ink); backdrop-filter: saturate(1.4) blur(12px); box-shadow: 0 1px 0 var(--stone-300); }
+  :global(.site-header.is-hidden) { transform: translateY(-100%); }
+
+  .nav { display: flex; align-items: center; gap: 1.75rem; }
+  .nav__list { list-style: none; display: flex; align-items: center; gap: .25rem; padding: 0; }
+  .nav__list > li > a, .nav__sub-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .5rem .9rem; border-radius: 999px; font: 600 .95rem/1 var(--font-head); text-decoration: none; color: inherit; background: none; border: 0; cursor: pointer; transition: background-color .25s; }
+  .nav__list > li > a:hover, .nav__sub-btn:hover { background: rgb(251 172 35 / 16%); }
+  .nav__list a[aria-current='page'] { text-decoration: underline 2px var(--amber-500); text-underline-offset: 7px; }
+  .nav__sub-btn svg { width: 12px; height: 12px; transition: transform .3s var(--ease); }
+  .nav__has-sub { position: relative; }
+  .nav__sub { list-style: none; position: absolute; top: calc(100% + .5rem); left: 50%; translate: -50% 0; min-width: 290px; padding: .5rem; background: var(--white); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--stone-300); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .3s var(--ease), visibility .3s; }
+  .nav__sub a { display: flex; align-items: center; gap: .7rem; padding: .7rem .85rem; border-radius: var(--radius-sm); text-decoration: none; font-weight: 500; }
+  .nav__sub a :global(.icon) { font-size: 1.5rem; color: var(--amber-600); }
+  .nav__sub a:hover, .nav__sub a[aria-current='page'] { background: var(--sand-100); }
+  .nav__has-sub:hover .nav__sub, .nav__has-sub:focus-within .nav__sub, .nav__sub-btn[aria-expanded='true'] + .nav__sub { opacity: 1; visibility: visible; transform: none; }
+  .nav__has-sub:hover .nav__sub-btn svg, .nav__sub-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .nav__cta { min-height: 44px; padding: .65rem 1.15rem; font-size: .92rem; }
+
+  .nav-toggle { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; font-size: 1.6rem; place-items: center; cursor: pointer; }
+  .nav-toggle :global(.i-close), .nav-toggle[aria-expanded='true'] :global(.i-open) { display: none; }
+  .nav-toggle[aria-expanded='true'] :global(.i-close) { display: block; }
+
+  @media (max-width: 960px) {
+    .nav-toggle { display: grid; position: relative; z-index: 2; }
+    .nav { position: fixed; inset: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.5rem; padding: calc(var(--header-h) + 1rem) var(--gutter) 2rem; background: var(--earth-900); color: var(--sand-100); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity .35s, transform .45s var(--ease), visibility .35s; }
+    :global(.nav-open) .nav { opacity: 1; visibility: visible; transform: none; }
+    :global(.nav-open) .site-header { color: var(--sand-100); background: transparent; box-shadow: none; }
+    .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav__list > li { border-bottom: 1px solid rgb(255 255 255 / 10%); }
+    .nav__list > li > a, .nav__sub-btn { width: 100%; justify-content: space-between; font-size: 1.3rem; padding: 1.1rem 0; border-radius: 0; }
+    .nav__sub { position: static; translate: none; min-width: 0; background: transparent; color: inherit; box-shadow: none; border: 0; padding: 0 0 1rem; display: none; opacity: 1; visibility: visible; transform: none; }
+    .nav__sub-btn[aria-expanded='true'] + .nav__sub { display: block; }
+    .nav__has-sub:hover .nav__sub { display: none; }
+    .nav__has-sub:hover .nav__sub-btn[aria-expanded='true'] + .nav__sub { display: block; }
+    .nav__sub a:hover, .nav__sub a[aria-current='page'] { background: rgb(255 255 255 / 6%); }
+    .nav__cta { align-self: flex-start; font-size: 1rem; }
+  }
+</style>
